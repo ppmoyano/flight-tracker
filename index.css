@@ -1,0 +1,344 @@
+:root {
+    --color-bg-primary: #0f1419;
+    --color-bg-secondary: #1a2332;
+    --color-bg-card: #1e2936;
+    --color-text-primary: #e8eaed;
+    --color-text-secondary: #9aa0a6;
+    --color-accent-blue: #4a90e2;
+    --color-accent-gold: #c9a961;
+    --color-success: #34a853;
+    --color-warning: #fbbc04;
+    --color-error: #ea4335;
+
+    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    background: linear-gradient(135deg, var(--color-bg-primary) 0%, var(--color-bg-secondary) 100%);
+    color: var(--color-text-primary);
+    min-height: 100vh;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+/* Header */
+.header {
+    text-align: center;
+    margin-bottom: 3rem;
+    animation: fadeInDown 0.6s ease-out;
+}
+
+.header-content {
+    margin-bottom: 1rem;
+}
+
+.title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--color-accent-blue), var(--color-accent-gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+}
+
+.subtitle {
+    font-size: 1rem;
+    color: var(--color-text-secondary);
+    font-weight: 400;
+}
+
+.timezone-info {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background: rgba(74, 144, 226, 0.1);
+    border: 1px solid rgba(74, 144, 226, 0.3);
+    border-radius: 20px;
+    font-size: 0.875rem;
+    color: var(--color-accent-blue);
+}
+
+/* Flight Card */
+.flight-card {
+    background: var(--color-bg-card);
+    border-radius: 16px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    transition: var(--transition-smooth);
+    animation: fadeInUp 0.6s ease-out;
+    animation-fill-mode: both;
+}
+
+.flight-card:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.flight-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.4);
+}
+
+.flight-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.flight-number {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-accent-blue);
+}
+
+.flight-status {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    font-size: 0.875rem;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-text-secondary);
+    animation: pulse 2s infinite;
+}
+
+.status-text {
+    font-weight: 500;
+}
+
+/* Status variations */
+.flight-status.scheduled .status-dot {
+    background: var(--color-text-secondary);
+}
+
+.flight-status.boarding .status-dot {
+    background: var(--color-warning);
+}
+
+.flight-status.in-flight .status-dot {
+    background: var(--color-accent-blue);
+}
+
+.flight-status.landed .status-dot {
+    background: var(--color-success);
+}
+
+/* Flight Route */
+.flight-route {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    gap: 1rem;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.airport {
+    text-align: center;
+}
+
+.airport-code {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    margin-bottom: 0.25rem;
+}
+
+.airport-name {
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+    margin-bottom: 0.5rem;
+}
+
+.flight-time {
+    font-size: 0.875rem;
+    color: var(--color-accent-gold);
+    font-weight: 500;
+}
+
+/* Route Visual */
+.route-visual {
+    position: relative;
+    padding: 1rem 0;
+}
+
+.route-svg {
+    width: 100%;
+    height: 60px;
+    overflow: visible;
+}
+
+.route-path {
+    stroke-linecap: round;
+}
+
+.route-progress {
+    stroke-linecap: round;
+    transition: stroke-dasharray 1s ease-out;
+}
+
+.plane-marker {
+    filter: drop-shadow(0 2px 4px rgba(74, 144, 226, 0.5));
+    transition: var(--transition-smooth);
+}
+
+/* Countdown */
+.countdown-section {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.countdown-label {
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    min-height: 1.2em;
+}
+
+.countdown {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--color-accent-blue);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.6;
+}
+
+.countdown strong {
+    font-weight: 700;
+    color: var(--color-accent-gold);
+}
+
+/* Progress Bar */
+.progress-bar {
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--color-accent-blue), var(--color-accent-gold));
+    border-radius: 3px;
+    transition: width 1s ease-out;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 2rem 0;
+    color: var(--color-text-secondary);
+    font-size: 0.875rem;
+}
+
+/* Animations */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding: 1rem 0.75rem;
+    }
+
+    .title {
+        font-size: 2rem;
+    }
+
+    .flight-card {
+        padding: 1.5rem;
+    }
+
+    .flight-route {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .route-visual {
+        order: -1;
+    }
+
+    .airport-code {
+        font-size: 1.5rem;
+    }
+
+    .countdown {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .title {
+        font-size: 1.75rem;
+    }
+
+    .flight-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+    }
+
+    .flight-status {
+        align-self: flex-start;
+    }
+}
